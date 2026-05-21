@@ -11,7 +11,7 @@
 | 3단계 | TBM 핵심 파일 유닛+통합 테스트 생성 및 실행 | ✅ 완료 |
 | 4단계 | 실패 원인 분류 루프 적용 및 수정 | ✅ 완료 |
 | 5단계 | Playwright E2E 초안 추가 | ✅ 완료 |
-| 6단계 | 단계별 결과 검증 및 다음 범위 확장 | ⬜ 예정 |
+| 6단계 | 단계별 결과 검증 및 다음 범위 확장 | ✅ TBM BASIC E2E(목+실서버 스모크) 확장 |
 
 ## 1~4단계 완료 메모 (2026-05-20)
 
@@ -24,10 +24,21 @@
 - `src/Tdd/docs/prompts/unit-test-template.md`: 유닛 테스트 전용 Cursor 프롬프트 템플릿
 - `src/Tdd/docs/prompts/integration-test-template.md`: 통합 테스트 전용 Cursor 프롬프트 템플릿
 
-### 3단계 완료 — 3 suites / 26 tests PASS
+### 3단계 완료 — 17 suites / 83 tests PASS (TBM 전체 BASIC, 2026-05-20)
 - `tbmStepFlow.test.js` (유닛 6개): 필수 단계 정렬/필터, TBM_MEET 전환 조건
 - `useSaveTbmSession.test.js` (유닛 13개): SaveMapper 기본값/매핑/userInfo 컨텍스트
-- `M_FinalSign_BASICF.integration.test.js` (통합 7개): 마운트 세션 저장, 서명 시트 열기, warning/error 스낵바, 라우팅 분기
+- `useTbmEduVideoSync.test.js` (유닛 7개): 재생 비율, 진행자 WS 디바운스
+- `usePdfStepTransition.test.js` (유닛 3개): PDF 전환 cleanup/send
+- `M_Master_BASIC_Schema.test.js`, `M_FinalSign_BASIC_Schema.test.js`, `M_WorkPermits_BASIC_Schema.test.js` (유닛)
+- `M_FinalSign_BASICF.integration.test.js` (통합 7개)
+- `M_TbmEntry_BASICF.integration.test.js` (통합 3개)
+- `M_Master_BASICF.integration.test.js` (통합 5개): Search1 분기, QR 모달, meetFlag
+- `M_EduVideos_BASICF.integration.test.js` (통합 3개)
+- `M_WorkPermits_BASICF.integration.test.js` (통합 3개)
+- `M_EduDocs_BASICF.integration.test.js` (통합 3개): PDF URL·뒤로가기·문서 오류
+- `M_WorkPlans_BASICF.integration.test.js` (통합 3개)
+- `M_ExtraMeetings_BASICF.integration.test.js` (통합 2개)
+- `QRDialog.helpers.test.js` (유닛 5개), `QRDialog_Schema.test.js` (유닛 4개)
 
 ### 4단계 완료 — 실패 분류 이력
 | 시점 | 분류 | 내용 | 해결 |
@@ -42,6 +53,13 @@
 - `src/Tdd/docs/tdd-framework.md`: TDD 프로젝트 프레임워크 개요
 - `src/Tdd/docs/prompts/e2e-test-template.md`: E2E Cursor 프롬프트 템플릿
 - npm scripts: `test:e2e`, `test:e2e:ui`, `test:e2e:headed`, `test:all`
+
+### 6단계 완료 (2026-05-21) — TBM BASIC E2E 확장
+- `src/Mobile_Tdd/e2e/specs/tbm-master.spec.js`: 목 API + Redux 시드 — QR 모달, TBM 시작 → ENTRY, 참가자 탭 (3) / 목 로그인→홈 (1) / 실서버 스모크 (1, env 선택)
+- `src/Mobile_Tdd/e2e/fixtures/`: `api-mocks.js`, `tbm-fixtures.js`, `auth.js`
+- `REACT_APP_E2E=true` 시 `window.__E2E_STORE__` 노출 (`src/index.js`, `playwright.config.js` webServer)
+- `src/Mobile_Tdd/reporters/playwrightFailureMarkdownReporter.js`
+- `src/Mobile_Tdd/docs/e2e-env.example.md`
 
 ---
 
